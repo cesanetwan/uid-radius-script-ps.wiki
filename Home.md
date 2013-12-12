@@ -37,7 +37,6 @@ The CESA UID RADIUS script is a means of enumerating 802.1x authorised users to 
 * Said account must be granted log on as service, log on as batch job rights, in addition to full permissions to read, write and modify to the installation directory of the Palo-Alto User ID Agent, and additionally be a member of the "DHCP Users" builtin group in Active Directory
 * The ignore_user_list and UIDConfig.xml must be present in the installation directory of the Palo-Alto User ID Agent, and customised to the sites configuration as per the samples in this repository
 * The scheduled task should be configured to queue new instances should the task be running when a new instance is called, and modified to fit the template provided in this repository
-* (Optional) If not using DHCP lease query functionality, RADIUS accounting information being sent to aforementioned server(s)
 
 # **Installation**
 1. Pull the files [uid-radius-script.ps1](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/uid-radius-script.ps1) and [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/UIDConfig.xml) from this repository.

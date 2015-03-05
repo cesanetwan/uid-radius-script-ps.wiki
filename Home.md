@@ -59,7 +59,7 @@ Modify [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/m
 6. Export the task to XML.
 7. Edit the tasks XML to reflect the example XML ([User-ID Script.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/User-ID%20Script.xml)) in this repository - particularly the ValueQueries, Command and Arguments attributes.
 8. Delete the original task, and import the modified XML
-9. Ensure you ExecutionPolicy on the Server allows execution of unsigned scripts. For more details seet [here](https://technet.microsoft.com/en-us/library/ee176961.aspx).
+9. Ensure you ExecutionPolicy on the Server allows execution of unsigned scripts. For more details see [here](https://technet.microsoft.com/en-us/library/ee176961.aspx).
 10. Enable the task
 11. You should then see 802.1x authenticated users appearing in the User-ID Agent
 

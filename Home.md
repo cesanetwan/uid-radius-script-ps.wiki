@@ -21,20 +21,35 @@ When a user authenticates to an 802.1x network, events are triggered on the Wind
 # **Installation**
 1. Modify [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/UIDConfig.xml) to fit your sites configuration. A brief rundown of the various attributes are:
 
+
 **wlc** - the address of the WLC at your site. This attribute is used for legacy instances, wherein the NPS accounting log on the server was queried and filtered by originating WLC.
+
 **Domain** - the Windows domain the script is being implemented for. To ensure the user's are mapped in an accurate format, the script ensures every username is prefixed by the Domain.
+
 **LogPath** - the log location for your NPS accounting details (default: C:\Windows\System32\LogFiles\). This is used for the legacy feature of querying NPS accounting logs.
+
 **LogFormat** - the format the NPS logs will be in, or DHCP to query DHCP for the mapping information. Valid values are DTS, IAS and DHCP.
+
 **AgentServer** - the server the Palo Alto User ID Agent is installed on, if you are using a software agent. 
+
 **AgentPort** - the port the Palo Alto User ID Agent is listening on, if you are using a software agent.
+
 **Debug** - a flag that will write basic debugging information to the install path, for troubleshooting purposes. This has varying levels of verbosity. Valid values are 0 (no debugging), 1 (basic debugging) and 2 (verbose debugging)
+
 **DHCPServer** - the hostname of the DHCP servers to run your queries against. You can define multiple of these if required. If this is on the same server as NPS, put the NPS server's hostname here.
+
 **Key** - the API key used when passing user-id events to the firewall. Details on how to generate these are [here](https://www.paloaltonetworks.com/content/dam/paloaltonetworks-com/en_US/assets/pdf/technical-documentation/pan-os-61/XML-API-6.1.pdf). If you are not posting directly to the firewall, leave this as "Key".
+
 **VSYS** - the virtual system the mapping is for. For large multi-tenanted systems, this should be configured, for single virtual system deployments, this should remain "vsys1".
+
 **Agent** - whether or not your site is utilising the Palo Alto User ID agent software. If this is set to 1 it will post to the AgentServer and AgentPort above, if not, it will post to the PostAddr below.
+
 **Timeout** - the timeout for mappings posted through this script. This should be less than the session timeout on your Wireless LAN Controller.
+
 **PostAddr** - the API address of the firewall. If you are utilising the CESANet XMLAPI Proxy product designed to reduce CPU load on the firewall, the address of this deployment should be used, otherwise the API address of the firewall should be used. An important sidenote - this should _always_ end in a '/' - failure to do so will cause errors.
+
 **Proxy** - if you are using the aforementioned XMLAPI Proxy product, set this to one, otherwise, leave this as 0.
+
 **Multipass** - in some instances, the NPS 802.1x authentication event triggers the script to execute before a lease has been granted for the client. If this is occurring, setting this flag to 1 will do 2 passes over DHCP per execution, ensuring this momentary delay does not result in a 'missed' mapping. If this is not a problem, leave this as '0'.
 
 2. Place your modified UIDConfig.xml in C:\Program Files (x86)\Palo Alto Networks\User-ID Agent\

@@ -19,7 +19,7 @@ When a user authenticates to an 802.1x network, events are triggered on the Wind
 * UIDConfig.xml must be present in the installation directory of the Palo-Alto User ID Agent, and customised to the sites configuration as per the samples in this repository
 
 # **Installation**
-1. Modify [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/UIDConfig.xml) to fit your sites configuration. A brief rundown of the various attributes are:
+Modify [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/UIDConfig.xml) to fit your sites configuration. A brief rundown of the various attributes are:
 
 
 **wlc** - the address of the WLC at your site. This attribute is used for legacy instances, wherein the NPS accounting log on the server was queried and filtered by originating WLC.

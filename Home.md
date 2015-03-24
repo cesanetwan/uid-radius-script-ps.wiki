@@ -17,6 +17,7 @@ When a user authenticates to an 802.1x network, events are triggered on the Wind
 * Task must be configured to run under the designated sync account for the content filter at sites
 * Said account must be granted log on as service, log on as batch job rights, in addition to full permissions to read, write and modify to the installation directory of the Palo-Alto User ID Agent, and additionally be a member of the "DHCP Users" builtin group in Active Directory
 * UIDConfig.xml must be present in the installation directory of the Palo-Alto User ID Agent, and customised to the sites configuration as per the samples in this repository
+* The Microsoft.Powershell.Management module to be installed and callable from the user account executing the script
 
 # **Installation**
 Modify [UIDConfig.xml](https://github.com/cesanetwan/uid-radius-script-ps/blob/master/UIDConfig.xml) to fit your sites configuration. A brief rundown of the various attributes are:
